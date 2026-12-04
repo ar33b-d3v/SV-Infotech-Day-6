@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assets Management</title>
+    <link rel="stylesheet" href="assets.css">
+</head>
+<body>
+    <main class="asset-container">
+        <header class="asset-header">
+            <div>
+                <h1>Asset Management</h1>
+                <p>Manage and monitor registered assets</p>
+            </div>
+            <button id="addAssetBtn">+ Add new asset</button>
+        </header>
+
+        <section class="filters">
+            <input type="search" id="searchInput" placeholder="Search ID, category, serial number or location...">
+            <select id="categoryFilter">
+                <option value="">All assets</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Desktop">Desktop</option>
+                <option value="Printer">Printer</option>
+                <option value="Monitor">Monitor</option>
+            </select>
+            <select id="statusFilter">
+                <option value="">All statuses</option>
+                <option value="Available">Available</option>
+                <option value="Assigned">Assigned</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+
+        </section>
+
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Asset ID</th>
+                        <th>Category</th>
+                        <th>Serial Number</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="assetTableBody"></tbody>
+            </table>
+            <p id="emptyMessage" hidden>No matching assets found!</p>
+        </section>
+            
+    </main>
+
+    <div class="modal" id="assetModal" hidden>
+        <div class="modal-content">
+            <h2 id="modalTitle">Add new asset</h2>
+            <form id="assetForm">
+                <label for="assetId">Asset ID</label>
+                <input type="text" id="assetId" placeholder="AST-001" required>
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="Laptop">Laptop</option>
+                    <option value="Desktop">Desktop</option>
+                    <option value="Monitor">Monitor</option>
+                    <option value="Printer">Printer</option>
+                </select>
+
+                <label for="serialNumber">Serial Number</label>
+                <input type="text" id="serialNumber" placeholder="Enter serial number" required>
+                <label for="status">Status</label>
+
+                <select id="status" required>
+                    <option value="">Select status</option>
+                    <option value="Available">Available</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Maintenance">Maintenance</option>
+                </select>
+
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="Enter asset location" required>
+
+                <div id="formError" class="error-message"></div>
+                <div class="modal-actions">
+                    <button type="submit">Save asset</button>
+                    <button type="button" id="cancelBtn">Cancel</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal" hidden>
+        <div class="modal-content">
+            <h2>Delete asset?</h2>
+            <p>Are you sure you want to delete this asset?
+                This action cannot be undone!
+            </p>
+
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn">Yes, delete</button>
+                <button id="cancelDeleteBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="assets.js"></script>
+</body>
+</html>
